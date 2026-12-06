@@ -1,5 +1,21 @@
 # 用 GitHub Pages 发布这份邀请函
 
+## 当前已部署
+
+网站已经发布在：
+
+```text
+https://ruima1426-art.github.io/ruima.github.i/
+```
+
+批量生成邀请函：
+
+```text
+https://ruima1426-art.github.io/ruima.github.i/create.html
+```
+
+仓库实际名称是 `ruima.github.i`（最后是 `.i`，不是 `.io`）。
+
 ## 1. 上传文件
 
 解压 `github-pages-deploy.zip`。
@@ -7,7 +23,7 @@
 打开你的 GitHub 仓库首页：
 
 ```text
-https://github.com/ruima1426-art/ruima.github.io
+https://github.com/ruima1426-art/ruima.github.i
 ```
 
 点 **Add file → Upload files**，把解压后里面的**所有文件和 assets 文件夹**拖进去。
@@ -35,13 +51,13 @@ Settings → Pages（页面）
 
 ## 3. 你的网址
 
-如果仓库名是 `ruima.github.io`，网址通常是：
+当前仓库名是 `ruima.github.i`，所以网址是：
 
 ```text
-https://ruima1426-art.github.io/ruima.github.io/
+https://ruima1426-art.github.io/ruima.github.i/
 ```
 
-如果仓库名是 `ruima1426-art.github.io`，网址才是：
+如果以后把仓库改名为 `ruima1426-art.github.io`，网址会变成根域名：
 
 ```text
 https://ruima1426-art.github.io/
