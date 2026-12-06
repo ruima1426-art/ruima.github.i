@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0d08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23781a33'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e8c78b' stroke-opacity='.5'/%3E%3Ctext x='32' y='40' font-size='22' text-anchor='middle' fill='%23f2d7a6' font-family='Georgia,serif'%3E20%3C/text%3E%3C/svg%3E">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="写给你的二十岁邀请函">
+<meta property="og:description" content="二十岁，想有你在场。">
+<meta property="og:image" content="assets/wood.jpg">
+<title>写给你的二十岁邀请函</title>
+<link rel="preload" as="image" href="assets/wood.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<noscript><div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#1b0d08;color:#f7ead6;font-family:serif;text-align:center;padding:24px;">请开启 JavaScript，才能打开这封邀请函。</div></noscript>
+<audio id="bgm" loop preload="auto" playsinline webkit-playsinline>
+  <source src="assets/berry.mp3" type="audio/mpeg">
+  <source src="assets/berry.m4a" type="audio/mp4">
+</audio>
+
+<button id="musicToggle" class="music-toggle is-playing" type="button" aria-label="关闭背景音乐《浆果》" aria-pressed="true" title="背景音乐《浆果》">
+  <span class="music-disc"><span class="music-bars"><i></i><i></i><i></i></span></span>
+  <span class="music-word">MUSIC</span>
+</button>
+
+<div id="fx" class="fx" aria-hidden="true"></div>
+
+<main id="app">
+
+  <section class="stage cover-stage is-active" data-stage="cover" aria-label="邀请函封面">
+    <div class="cover-glow"></div>
+    <div class="dust" id="dust" aria-hidden="true"></div>
+    <header class="cover-top">
+      <span class="monogram">TWENTY</span>
+      <span class="top-line"><i></i><b>✦</b><i></i></span>
+      <span class="year">2026</span>
+    </header>
+
+    <div class="cover-content">
+      <p class="cover-kicker">YOU ARE INVITED</p>
+      <button class="envelope" id="openInvite" type="button" aria-label="打开邀请函">
+        <span class="envelope-shadow"></span>
+        <span class="envelope-back"></span>
+        <span class="envelope-letter">
+          <span class="envelope-letter-lines"><i></i><i></i><i></i><i></i></span>
+          <span class="envelope-letter-star">✦</span>
+        </span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-pocket"></span>
+        <span class="wax-seal"><b>20</b><i>TWENTY</i></span>
+        <span class="env-spark s1">✦</span>
+        <span class="env-spark s2">✧</span>
+        <span class="env-spark s3">✦</span>
+      </button>
+
+      <div class="cover-title">
+        <p class="cover-to">写给 <strong data-name>亲爱的你</strong> 的邀请函</p>
+        <h1>我的二十岁<br><em>想有你在场</em></h1>
+        <p class="cover-sub">轻触信封，拆开这一封心意</p>
+      </div>
+
+      <button class="open-hint" id="openHint" type="button">
+        <span class="hint-line"></span>
+        <span>OPEN THE LETTER</span>
+        <span class="hint-line"></span>
+      </button>
+    </div>
+
+    <p class="cover-footer">A LITTLE CELEBRATION · FOR MY 20TH</p>
+  </section>
+
+  <section class="stage letter-stage" data-stage="letter" aria-label="邀请函正文">
+    <div class="letter-veil"></div>
+    <div class="letter-scroll">
+      <div class="letter-wrap">
+        <span class="tape-note">二十岁，<br>要把喜欢的人都请来。</span>
+        <article class="letter">
+          <header class="letter-head">
+            <span>NO. 020</span>
+            <span class="letter-head-star">✦</span>
+            <span>A LETTER FOR YOU</span>
+          </header>
+
+          <p class="letter-to">
+            致 <span data-name>亲爱的你</span>
+            <button class="edit-name" id="editName" type="button" aria-label="修改收件人名字">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.2L19 9.2 14.8 5 4 15.8V20Z"/><path d="m13.6 6.2 4.2 4.2"/></svg>
+            </button>
+          </p>
+
+          <h2>来参加我的<br><em>二十岁</em>吧。</h2>
+          <div class="letter-ornament"><i></i><span>✦</span><i></i></div>
+
+          <div class="letter-copy">
+            <p>二十岁，是刚刚学会和世界认真交手，也仍然愿意相信浪漫的年纪。</p>
+            <p>我想把这一天里，最亮的一小块时间留给你。</p>
+            <p>来陪我吹灭二十岁的蜡烛吧。不用带礼物，你到场，就是我很珍贵的礼物。</p>
+          </div>
+
+          <div class="letter-meta">
+            <div><span>WHEN</span><strong>2026 · 冬</strong></div>
+            <div><span>WHERE</span><strong>一个温暖的地方</strong></div>
+          </div>
+          <p class="letter-tip">具体时间与地点，我会再悄悄告诉你。</p>
+
+          <div class="letter-actions">
+            <button class="rsvp rsvp-yes" id="acceptBtn" type="button">
+              <span>欣然接受</span>
+              <small>I'LL BE THERE</small>
+            </button>
+            <button class="rsvp rsvp-no" id="declineBtn" type="button">
+              <span>暂难赴约</span>
+              <small>MAYBE NEXT TIME</small>
+            </button>
+          </div>
+
+          <p class="letter-foot">无论来或不来，都谢谢你读到这里。</p>
+          <span class="letter-watermark">20</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage response-stage" data-stage="response" data-response="yes" aria-label="回应">
+    <div class="response-stars"></div>
+    <div class="response-inner">
+      <p class="eyebrow" id="responseEyebrow">YOU SAID YES</p>
+      <div class="response-orb"><span class="orb-core"></span><i class="orb-ring r1"></i><i class="orb-ring r2"></i></div>
+      <h2 id="responseTitle">太好了，<br>我把这个夜晚留给你。</h2>
+      <p class="response-text" id="responseText">二十岁的第一颗小星球，想和你一起完成。</p>
+      <button class="btn-primary" id="nextBtn" type="button"><span>下一步</span><i>→</i></button>
+    </div>
+    <p class="stage-foot">A NIGHT TO REMEMBER</p>
+  </section>
+
+  <section class="stage planet-stage" data-stage="planet" aria-label="小星球蛋糕">
+    <div class="planet-stars"></div>
+    <div class="planet-head">
+      <p class="eyebrow">STEP 02 · SOMETHING SWEET</p>
+      <h2 id="planetTitle">先做一颗小星球，<br>把今晚的愿望放进去。</h2>
+    </div>
+
+    <div class="orbit-wrap">
+      <i class="orbit-line o1"></i>
+      <i class="orbit-line o2"></i>
+      <i class="orbit-line o3"></i>
+      <span class="orbit-dot d1"></span>
+      <span class="orbit-dot d2"></span>
+      <span class="orbit-dot d3"></span>
+      <button class="planet-orb" id="startCake" type="button">
+        <span class="orb-surface"></span>
+        <span class="orb-label">小星球蛋糕<small>点我开始制作</small></span>
+      </button>
+    </div>
+
+    <p class="planet-note" id="planetNote">从口味到星环，都由你决定</p>
+    <p class="stage-foot">HANDMADE WITH STARLIGHT</p>
+  </section>
+
+  <section class="stage lab-stage" data-stage="lab" aria-label="制作小星球蛋糕">
+    <header class="lab-head">
+      <button class="round-back" id="labBack" type="button" aria-label="返回">←</button>
+      <div class="lab-progress">
+        <div class="step-dots"><i class="on"></i><i></i><i></i></div>
+        <span id="labStepLabel">01 / 03</span>
+      </div>
+      <span class="lab-head-space"></span>
+    </header>
+
+    <div class="cake-showcase">
+      <div class="cake-halo"></div>
+      <div class="cake-preview" id="cakePreview" data-flavor="strawberry" data-ring="gold"></div>
+      <p class="cake-name" id="cakeName">草莓云朵 · 蜜桃金环</p>
+    </div>
+
+    <div class="choice-sheet">
+      <span class="sheet-handle"></span>
+      <div class="choice-step" data-step="1">
+        <div class="step-heading"><span>01</span><div><h2>选一种星球的味道</h2><p>你喜欢的，就是今晚的味道。</p></div></div>
+        <div class="flavor-grid">
+          <button class="flavor-card is-selected" type="button" data-flavor="strawberry">
+            <span class="flavor-icon f-strawberry"><i></i><b></b></span>
+            <strong>草莓云朵</strong><small>草莓 · 香草</small>
+          </button>
+          <button class="flavor-card" type="button" data-flavor="cocoa">
+            <span class="flavor-icon f-cocoa"><i></i><b></b></span>
+            <strong>可可夜空</strong><small>黑巧 · 榛果</small>
+          </button>
+          <button class="flavor-card" type="button" data-flavor="matcha">
+            <span class="flavor-icon f-matcha"><i></i><b></b></span>
+            <strong>抹茶森林</strong><small>抹茶 · 青提</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="choice-step" data-step="2" hidden>
+        <div class="step-heading"><span>02</span><div><h2>为它选一道星环</h2><p>让这颗星球，有自己的光。</p></div></div>
+        <div class="ring-grid">
+          <button class="ring-card is-selected" type="button" data-ring="gold"><span class="ring-swatch ring-gold"></span><strong>蜜桃金</strong><small>温暖的光</small></button>
+          <button class="ring-card" type="button" data-ring="silver"><span class="ring-swatch ring-silver"></span><strong>月光银</strong><small>安静的夜</small></button>
+          <button class="ring-card" type="button" data-ring="aurora"><span class="ring-swatch ring-aurora"></span><strong>极光蓝</strong><small>会发亮的梦</small></button>
+        </div>
+      </div>
+
+      <div class="choice-step" data-step="3" hidden>
+        <div class="step-heading"><span>03</span><div><h2>把喜欢的东西放上去</h2><p>可以多选，贪心一点也没关系。</p></div></div>
+        <div class="topping-grid">
+          <button class="topping-chip is-selected" type="button" data-topping="berry"><span class="top-berry"></span><strong>莓果</strong></button>
+          <button class="topping-chip is-selected" type="button" data-topping="star"><span class="top-star">✦</span><strong>星星糖</strong></button>
+          <button class="topping-chip" type="button" data-topping="daisy"><span class="top-daisy">✿</span><strong>小雏菊</strong></button>
+        </div>
+      </div>
+
+      <div class="lab-footer">
+        <button class="btn-primary lab-next" id="labNext" type="button"><span>下一步</span><i>→</i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage bake-stage" data-stage="bake" aria-label="小星球蛋糕制作完成">
+    <div class="bake-stars"></div>
+    <p class="eyebrow" id="bakeEyebrow">MIXING STARLIGHT</p>
+    <div class="bake-cake cake-preview" id="bakeCake" data-flavor="strawberry" data-ring="gold"></div>
+    <div class="bake-copy">
+      <h2 id="bakeTitle">正在把星光<br>一层一层叠起来…</h2>
+      <p id="bakeText">面粉、奶油，还有一点偷偷许下的愿望。</p>
+      <button class="btn-primary" id="bakeContinue" type="button" hidden><span>领取我的礼物</span><i>→</i></button>
+    </div>
+    <button class="skip-link" id="skipBake" type="button">轻触跳过</button>
+  </section>
+
+  <section class="stage gift-stage" data-stage="gift" aria-label="你的礼物">
+    <div class="gift-stars"></div>
+    <p class="eyebrow gift-eyebrow">ONE MORE THING · FOR <span data-name>亲爱的你</span></p>
+
+    <div class="gift-scene" id="giftScene">
+      <div class="gift-glow"></div>
+      <div class="gift-box" id="giftBox" aria-hidden="true">
+        <span class="gift-lid"><i class="ribbon-h"></i><i class="ribbon-v"></i></span>
+        <span class="gift-body"><i class="ribbon-h"></i><i class="ribbon-v"></i></span>
+        <span class="gift-shadow"></span>
+      </div>
+    </div>
+
+    <div class="gift-intro" id="giftIntro">
+      <h2>还有一份礼物，<br>藏在星光里。</h2>
+      <p>你愿意来，我就想把最好的都给你。</p>
+      <button class="btn-primary" id="unwrapBtn" type="button"><span>拆开礼物</span><i>✦</i></button>
+    </div>
+
+    <div class="gift-reveal" id="giftReveal" hidden>
+      <div class="bouquet" id="bouquet"></div>
+      <div class="flower-copy">
+        <p class="flower-en" id="flowerEn">RED ROSE</p>
+        <h2 class="flower-name" id="flowerName">红玫瑰</h2>
+        <div class="flower-language"><span>花语</span><p id="flowerLanguage"></p></div>
+        <p class="flower-wish" id="flowerWish"></p>
+        <button class="btn-primary" id="giftDone" type="button"><span>收下这束花</span><i>→</i></button>
+      </div>
+    </div>
+    <p class="stage-foot">A GIFT PICKED BY THE STARS</p>
+  </section>
+
+  <section class="stage ecake-stage" data-stage="ecake" aria-label="电子蛋糕">
+    <div class="ecake-stars"></div>
+    <p class="eyebrow">A SWEET RAIN CHECK</p>
+    <div class="ecake-cake cake-preview" id="ecakeCake" data-flavor="strawberry" data-ring="gold"></div>
+    <article class="ecake-card">
+      <p class="ecake-to">TO <span data-name>亲爱的你</span></p>
+      <h2>一份电子蛋糕</h2>
+      <p class="ecake-wish" id="ecakeWish"></p>
+      <div class="ecake-sign">—— 二十岁的我</div>
+      <button class="btn-primary" id="ecakeDone" type="button"><span>收下这份甜</span><i>→</i></button>
+    </article>
+    <p class="stage-foot">A LITTLE SWEETNESS, SENT WITH LOVE</p>
+  </section>
+
+  <section class="stage finale-stage" data-stage="finale" aria-label="尾声">
+    <div class="finale-glow"></div>
+    <div class="finale-stars"></div>
+    <p class="eyebrow">TWENTY · 2026</p>
+    <div class="final-seal"><span>20</span><i>TWENTY</i></div>
+    <h2 id="finaleTitle">二十岁见。</h2>
+    <p class="finale-text" id="finaleText">谢谢你，愿意来参加我的二十岁。</p>
+    <p class="finale-sign">—— 二十岁的我</p>
+    <button class="text-link" id="replayBtn" type="button">再看一次邀请</button>
+    <p class="stage-foot">MADE WITH LOVE &amp; STARLIGHT</p>
+  </section>
+
+</main>
+
+<div class="name-modal" id="nameModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <form class="name-card" id="nameForm">
+    <p class="modal-kicker">TO · SOMEONE SPECIAL</p>
+    <h3>这封邀请函，写给谁？</h3>
+    <p>写下 TA 的名字，信封和信纸会一起换上。</p>
+    <input id="nameInput" name="guest" type="text" maxlength="16" autocomplete="off" placeholder="例如：小雅" aria-label="收件人名字">
+    <div class="modal-actions">
+      <button type="button" class="modal-cancel" data-close-modal>取消</button>
+      <button type="submit" class="modal-save">写好了</button>
+    </div>
+  </form>
+</div>
+
+<script src="flowers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

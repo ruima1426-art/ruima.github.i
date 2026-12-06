@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0d08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23781a33'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e8c78b' stroke-opacity='.5'/%3E%3Ctext x='32' y='40' font-size='22' text-anchor='middle' fill='%23f2d7a6' font-family='Georgia,serif'%3E20%3C/text%3E%3C/svg%3E">
+<title>邀请函工坊 · 二十岁</title>
+<link rel="stylesheet" href="create.css">
+</head>
+<body>
+<div class="grain"></div>
+<header class="top">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">20</span>
+    <span>INVITATION STUDIO</span>
+  </a>
+  <a class="back" href="index.html">查看示例 <span>↗</span></a>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <p class="eyebrow">HOST ONLY · 只给你自己看的页面</p>
+    <h1>写给每一个<br><em>想请的人</em>。</h1>
+    <p class="lead">输入名字，一行一个。每一份邀请函都会自动分到一束随机花礼，链接可以直接发微信。</p>
+    <div class="steps">
+      <span><b>01</b> 写名字</span>
+      <span><b>02</b> 生成链接</span>
+      <span><b>03</b> 发给 TA</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <label for="names">收件人名单</label>
+      <span id="nameCount">0 人</span>
+    </div>
+    <textarea id="names" spellcheck="false" placeholder="小雅&#10;阿哲&#10;林一&#10;……"></textarea>
+    <p class="hint">换行、逗号或顿号都可以分隔。名字最多 16 个字，生成后仍可在信纸上修改。</p>
+    <button class="generate" id="generate" type="button">
+      <span>生成邀请函</span>
+      <i>✦</i>
+    </button>
+    <p class="privacy">所有内容只保存在你的浏览器里，不会上传到任何服务器。</p>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="results-head">
+      <div>
+        <p class="eyebrow">YOUR INVITATIONS</p>
+        <h2>已经写好 <span id="resultCount">0</span> 封</h2>
+        <p id="resultSummary">点击复制，把专属链接发给对应的人。</p>
+      </div>
+      <button class="copy-all" id="copyAll" type="button">复制全部</button>
+    </div>
+    <div class="result-list" id="resultList"></div>
+  </section>
+
+  <section class="notes">
+    <h3>怎么用？</h3>
+    <ol>
+      <li>把整个文件夹部署到任意静态网站服务（GitHub Pages、Vercel、Netlify 都可以）。</li>
+      <li>打开这个 <code>create.html</code> 页面，生成每一份专属链接。</li>
+      <li>把链接单独发给朋友。打开后会显示 TA 的名字，花束也已随机分配好。</li>
+      <li>接受邀请的人完成小星球蛋糕后拆花礼；暂难赴约的人会收到电子蛋糕。</li>
+    </ol>
+    <p>本地双击打开时，链接是 <code>file://</code> 开头，只能在自己电脑预览；部署或本地服务器打开后才会变成可分享链接。</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="flowers.js"></script>
+<script src="create.js"></script>
+</body>
+</html>
